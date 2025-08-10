@@ -1,0 +1,23 @@
+<form [formGroup]="articleForm" (ngSubmit)="onSubmit()">
+  <div class="mb-3">
+    <label for="titre">Titre</label>
+    <input id="titre" type="text" class="form-control" formControlName="titre" />
+  </div>
+
+  <div class="mb-3">
+    <label for="contenu">Contenu</label>
+    <textarea id="contenu" class="form-control" formControlName="contenu"></textarea>
+  </div>
+
+  <div class="mb-3">
+    <label for="etiquettes">Étiquettes (séparées par des virgules)</label>
+    <input id="etiquettes" type="text" class="form-control" formControlName="etiquettes" />
+  </div>
+
+  <div class="mb-3">
+    <label for="image">Image</label>
+    <input id="image" type="file" (change)="onFileSelected($event)" />
+  </div>
+
+  <button class="btn btn-primary" type="submit">Mettre à jour</button>
+</form>

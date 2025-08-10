@@ -1,0 +1,35 @@
+<div class="container mt-4">
+    <h2>Liste des utilisateurs</h2>
+    <table class="table table-bordered table-hover mt-3">
+        <thead class="table-dark">
+            <tr>
+                <th>Nom</th>
+                <th>Prénom</th>
+                <th>Email</th>
+                <th>Rôle</th>
+                <th>Action</th>
+
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let user of users">
+                <td>{{ user.nom }}</td>
+                <td>{{ user.prenom }}</td>
+                <td>{{ user.email }}</td>
+
+                <td>
+                    <select class="form-select" [(ngModel)]="user.selectedRole">
+                        <option *ngFor="let r of roles" [value]="r">
+                            {{ r }}
+                        </option>
+                    </select>
+                </td>
+                <td>
+                    <button class="btn btn-sm btn-primary" (click)="updateUserRole(user)">
+                        Update
+                    </button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>

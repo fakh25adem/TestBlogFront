@@ -1,0 +1,50 @@
+<div class="container mt-4">
+
+    <form [formGroup]="articleForm" (ngSubmit)="onSubmit()">
+
+        <!-- Titre -->
+        <div class="mb-3">
+            <label for="titre" class="form-label">Titre</label>
+            <input id="titre" type="text" class="form-control" formControlName="titre" placeholder="Saisir le titre" />
+            <div class="text-danger" *ngIf="articleForm.get('titre')?.invalid && articleForm.get('titre')?.touched">
+                Le titre est requis.
+            </div>
+        </div>
+
+        <!-- Contenu -->
+        <div class="mb-3">
+            <label for="contenu" class="form-label">Contenu</label>
+            <textarea id="contenu" class="form-control" rows="4" formControlName="contenu"
+                placeholder="Saisir le contenu"></textarea>
+            <div class="text-danger" *ngIf="articleForm.get('contenu')?.invalid && articleForm.get('contenu')?.touched">
+                Le contenu est requis.
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label for="imageFile" class="form-label">Ajouter une image</label>
+            <input type="file" id="imageFile" class="form-control" (change)="onFileSelected($event)" accept="image/*" />
+        </div>
+
+        <!-- Aperçu image -->
+        <div *ngIf="previewUrl" class="mb-3">
+            <label class="form-label">Aperçu :</label>
+            <img [src]="previewUrl" alt="Image preview" class="img-thumbnail"
+                style="max-height: 200px; display: block;" />
+        </div>
+
+        <!-- Étiquettes -->
+        <div class="mb-3">
+            <label for="etiquettes" class="form-label">Étiquettes (séparées par des virgules)</label>
+            <input id="etiquettes" type="text" class="form-control" formControlName="etiquettes"
+                placeholder="Ex: adem,azer,azedd" />
+        </div>
+
+        <!-- Bouton -->
+        <button type="submit" class="btn btn-primary" [disabled]="articleForm.invalid">
+            Ajouter
+        </button>
+    </form>
+
+
+</div>

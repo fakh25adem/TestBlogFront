@@ -1,0 +1,57 @@
+<table *ngIf="articles.length > 0 " border="1" cellpadding="8" style="width: 100%; border-collapse: collapse">
+  <thead>
+    <tr>
+      <th>image</th>
+      <th>titre</th>
+      <th>contenu</th>
+      <th>étiquettes</th>
+      <th>nom</th>
+      <th>prénom</th>
+      <th>actions</th>
+
+      <!-- Add more columns as needed -->
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let article of articles">
+
+      <td>
+        <span *ngIf="!article.image">N/G</span>
+        <img *ngIf="article.image" [src]="'http://localhost:4700/uploads/' + article.image" alt="Image" width="50"
+          height="50" />
+      </td>
+      <td>{{ article.titre }}</td>
+
+      <td>{{ article.contenu }}</td>
+      <td>{{ article.etiquettes }}</td>
+      <td>{{ article.user.nom }}</td>
+      <td>{{ article.user.prenom }}</td>
+
+      <td>
+        <button *ngIf="role == 'admin' || role == 'editeur'" class="btn btn-warning btn-sm"
+          (click)="updateArticle(article._id)">
+          Modifier
+        </button>
+
+        <button *ngIf="role == 'redacteur' && article.user._id == idUser" class="btn btn-warning btn-sm"
+          (click)="updateArticle(article._id)">
+          Modifier
+        </button>
+
+        <button *ngIf="role == 'admin'" class="btn btn-danger btn-sm" (click)="deleteArticle(article._id)">
+          Supprimer
+        </button>
+
+        <button (click)="goToComments(article._id)" class="btn btn-primary btn-sm">Commentaires</button>
+
+      </td>
+
+    </tr>
+  </tbody>
+</table>
+<!-- Pagination controls -->
+
+
+<div *ngIf="articles.length == 0">
+  No Article found.
+</div>

@@ -1,0 +1,71 @@
+
+<ul class="navbar-nav">
+  <li>
+    <div class="dropdown" ngbDropdown placement="auto">
+      <a ngbDropdownToggle href="javascript:" data-toggle="dropdown">
+        <i class="icon feather icon-bell"></i>
+        <span *ngIf="notifications.length > 0" class="badge bg-danger">{{ notifications.length }}</span>
+      </a>
+      <div ngbDropdownMenu class="dropdown-menu dropdown-menu-end notification">
+        <div class="notification-head">
+          <h6 class="d-inline-block m-b-0">Notifications</h6>
+          <div class="float-end">
+            <a href="javascript:" class="m-r-10 text-decoration-none" (click)="markAllRead()">Mark as read</a>
+            <a href="javascript:" class="text-decoration-none" (click)="clearAll()">Clear all</a>
+          </div>
+        </div>
+        <ul class="notification-body">
+          <li class="n-title" *ngIf="notifications.length > 0">
+            <p class="m-b-0">NEW</p>
+          </li>
+          <li *ngFor="let notif of notifications" class="notification">
+            <div class="d-flex">
+              <img class="img-radius" [src]="notif.avatar || 'assets/images/user/default-avatar.jpg'" alt="Avatar" />
+              <div class="flex-grow-1">
+                <p>
+                  <strong>Notification</strong>
+                  <span class="n-time text-muted">
+                    <i class="icon feather icon-clock m-r-10"></i>
+                    {{ notif.time | date:'shortTime' }}
+                  </span>
+                </p>
+                <p>{{ notif.message }}</p>
+              </div>
+            </div>
+          </li>
+          <li *ngIf="notifications.length === 0" class="notification text-center">
+            <p>Aucune notification</p>
+          </li>
+        </ul>
+        <div class="notification-footer">
+          <a href="javascript:">show all</a>
+        </div>
+      </div>
+    </div>
+  </li>
+<li>
+    <div class="dropdown drp-user" ngbDropdown placement="auto">
+      <a href="javascript:" ngbDropdownToggle data-toggle="dropdown">
+        <i class="icon feather icon-settings"></i>
+      </a>
+      <div class="dropdown-menu dropdown-menu-end profile-notification" ngbDropdownMenu>
+        <div class="pro-head">
+          <img src="assets/images/user/avatar-1.jpg" class="img-radius" alt="User-Profile-Image" />
+          <!-- <span >{{ Nom }} {{ Prenom }}</span> -->
+   
+         
+        </div>
+        <ul class="pro-body">
+          
+          
+          
+          <li>
+            <a href="javascript:" class="dropdown-item" (click)="logout()">
+              <i class="feather icon-lock"></i>
+              Logout
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </li></ul>
